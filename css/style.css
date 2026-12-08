@@ -1,0 +1,41 @@
+:root{--bg:#07111f;--panel:rgba(18,35,60,.82);--line:rgba(140,190,255,.2);--text:#eaf3ff;--soft:#a9bdd8;--lime:#c8f04b;--cyan:#35e0ff;--blue:#3b6cff}
+*{box-sizing:border-box}html{color-scheme:dark}
+body{margin:0;min-height:100vh;font-family:"Segoe UI",system-ui,sans-serif;line-height:1.55;color:var(--text);
+background:radial-gradient(circle at 10% 10%,rgba(59,108,255,.35),transparent 40%),radial-gradient(circle at 90% 30%,rgba(53,224,255,.2),transparent 38%),radial-gradient(circle at 50% 100%,rgba(200,240,75,.12),transparent 45%),var(--bg);background-attachment:fixed}
+body::before{content:"";position:fixed;inset:0;z-index:-1;background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:48px 48px;opacity:.35}
+header{position:sticky;top:0;z-index:5;display:flex;flex-wrap:wrap;gap:.8rem;justify-content:space-between;align-items:center;padding:.8rem 4%;background:rgba(7,17,31,.88);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+header a{color:var(--soft);text-decoration:none}
+header .brand{font-size:1.5rem;font-weight:800;color:var(--lime);text-shadow:0 0 18px rgba(200,240,75,.5)}
+nav{display:flex;flex-wrap:wrap;gap:.3rem;align-items:center}
+nav a{padding:.45rem .85rem;border-radius:99px;transition:.2s}
+nav a:hover{color:#fff;background:rgba(255,255,255,.08)}
+nav a.active{background:linear-gradient(90deg,var(--lime),var(--cyan));color:#07111f;font-weight:700}
+main{max-width:1100px;margin:auto;padding:2rem 1.2rem 4rem;animation:rise .45s ease}
+h1{font-size:clamp(1.8rem,5vw,2.8rem);margin:0 0 1.5rem;padding:1.8rem;border-radius:20px;border:1px solid var(--line);background:linear-gradient(120deg,rgba(59,108,255,.55),rgba(53,224,255,.2),rgba(200,240,75,.18))}
+h2{margin-top:2rem;border-left:5px solid var(--lime);padding-left:.7rem}h3{margin:.2rem 0;color:var(--cyan)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:1.2rem;margin-bottom:1rem}
+.card{position:relative;overflow:hidden;background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:1.3rem;box-shadow:0 12px 30px rgba(0,0,0,.3);transition:transform .25s,border-color .25s}
+.card::before{content:"";position:absolute;left:0;right:0;top:0;height:4px;background:linear-gradient(90deg,var(--blue),var(--cyan),var(--lime))}
+.grid .card:hover{transform:translateY(-6px);border-color:var(--cyan)}
+details.card{margin-bottom:.7rem}summary{cursor:pointer;font-weight:600}
+form.card{max-width:600px}
+.big{font-size:2.8rem;font-weight:800;margin:0;color:var(--lime)}
+button,.btn{display:inline-block;border:0;border-radius:99px;padding:.6rem 1.2rem;margin:.2rem 0;font:inherit;font-weight:700;cursor:pointer;text-decoration:none;color:#fff;background:linear-gradient(90deg,var(--blue),#0d8fc4);transition:.2s}
+button:hover,.btn:hover{transform:translateY(-2px);box-shadow:0 8px 20px rgba(53,224,255,.35)}
+button.danger{background:linear-gradient(90deg,#c92a4b,#e0523a)}
+a{color:var(--cyan)}a.btn{color:#fff}
+:focus-visible{outline:3px solid var(--lime);outline-offset:2px}
+input,select{width:100%;font:inherit;color:var(--text);background:#0c1a30;border:1px solid var(--line);border-radius:10px;padding:.6rem .8rem}
+input:focus,select:focus{border-color:var(--cyan)}
+header select{width:auto;border-color:var(--lime)}
+td input{width:90px}
+label{display:block;margin:.8rem 0;color:var(--soft)}
+.row{display:flex;flex-wrap:wrap;gap:.6rem;margin-bottom:1.2rem}.row>input,.row>select{flex:1 1 150px;width:auto}
+.table{overflow-x:auto;border:1px solid var(--line);border-radius:14px;background:var(--panel)}
+table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:.8rem 1rem;border-bottom:1px solid var(--line)}
+th{color:var(--lime);background:rgba(59,108,255,.18)}tr:hover td{background:rgba(53,224,255,.07)}
+#out{color:var(--lime)}
+#toast{display:none;position:fixed;right:1rem;bottom:1rem;z-index:9;padding:.9rem 1.3rem;border-radius:12px;font-weight:700;background:var(--lime);color:#07111f;box-shadow:0 10px 30px rgba(0,0,0,.4);animation:rise .3s}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@media(max-width:700px){header{position:static}h1{padding:1.2rem}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
